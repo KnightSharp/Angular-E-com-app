@@ -1,0 +1,53 @@
+<h2>Nos produits</h2>
+
+<div class="filters">
+  <input
+    type="text"
+    placeholder="Rechercher un produit..."
+    [value]="searchTerm()"
+    (input)="onSearch($event)"
+  />
+
+  <select (change)="onCategoryChange($event)">
+    <option value="">Toutes les catégories</option>
+    @for (c of categories(); track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+</div>
+
+<div class="product-grid">
+  @for (p of paginatedProducts(); track p.id) {
+    <div class="card">
+      <h3>{{ p.name }}</h3>
+      <p class="category">{{ p.category }}</p>
+      <p>{{ p.price }} € - Stock : {{ p.stock }}</p>
+      <button type="button">Ajouter au panier</button>
+    </div>
+  } @empty {
+    @if (products().length === 0) {
+      <p>Aucun produit disponible.</p>
+    } @else {
+      <p>Aucun résultat pour votre recherche.</p>
+    }
+  }
+</div>
+<div class="pagination">
+  <button
+    type="button"
+    (click)="goToPage(currentPage() - 1)"
+    [disabled]="currentPage() === 1"
+  >
+    Précédent
+  </button>
+
+  <span>Page {{ currentPage() }} / {{ totalPages() }}</span>
+
+  <button
+    type="button"
+    (click)="goToPage(currentPage() + 1)"
+    [disabled]="currentPage() === totalPages()"
+  >
+    Suivant
+  </button>
+</div>

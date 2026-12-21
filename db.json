@@ -1,0 +1,24 @@
+{
+  "products": [
+    { "id": 1, "name": "Clavier mécanique", "category": "informatique", "price": 59.9, "stock": 12 },
+    { "id": 2, "name": "Souris sans fil", "category": "informatique", "price": 24.5, "stock": 30 },
+    { "id": 3, "name": "Écran 24 pouces", "category": "informatique", "price": 139.99, "stock": 8 },
+    { "id": 4, "name": "Webcam HD", "category": "informatique", "price": 39.9, "stock": 15 },
+    { "id": 5, "name": "Disque SSD 1 To", "category": "informatique", "price": 74.0, "stock": 20 },
+    { "id": 6, "name": "Casque audio Bluetooth", "category": "audio", "price": 89.9, "stock": 10 },
+    { "id": 7, "name": "Enceinte portable", "category": "audio", "price": 49.9, "stock": 18 },
+    { "id": 8, "name": "Écouteurs sans fil", "category": "audio", "price": 59.0, "stock": 25 },
+    { "id": 9, "name": "Microphone USB", "category": "audio", "price": 69.9, "stock": 7 },
+    { "id": 10, "name": "Barre de son", "category": "audio", "price": 119.0, "stock": 5 },
+    { "id": 11, "name": "Lampe de bureau LED", "category": "maison", "price": 29.9, "stock": 22 },
+    { "id": 12, "name": "Bouilloire électrique", "category": "maison", "price": 34.5, "stock": 14 },
+    { "id": 13, "name": "Aspirateur robot", "category": "maison", "price": 199.0, "stock": 4 },
+    { "id": 14, "name": "Cafetière filtre", "category": "maison", "price": 44.9, "stock": 0 },
+    { "id": 15, "name": "Tapis de souris XL", "category": "accessoires", "price": 14.9, "stock": 40 },
+    { "id": 16, "name": "Support ordinateur portable", "category": "accessoires", "price": 27.9, "stock": 16 },
+    { "id": 17, "name": "Hub USB-C", "category": "accessoires", "price": 32.0, "stock": 19 },
+    { "id": 18, "name": "Câble HDMI 2 m", "category": "accessoires", "price": 9.9, "stock": 50 }
+  ],
+  "users": [],
+  "orders": []
+}
