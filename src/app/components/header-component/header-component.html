@@ -1,1 +1,15 @@
-<p>header-component works!</p>
+<mat-toolbar class="site-header">
+  <a mat-button routerLink="/" class="brand">EcomApp</a>
+  <span class="spacer"></span>
+  <a
+    mat-icon-button
+    routerLink="/cart"
+    aria-label="Ouvrir le panier"
+    [matBadge]="cartItemCount()"
+    [matBadgeHidden]="cartItemCount() === 0"
+    matBadgeColor="warn"
+    matBadgeOverlap="true"
+  >
+    <mat-icon fontSet="material-symbols-outlined">shopping_cart</mat-icon>
+  </a>
+</mat-toolbar>

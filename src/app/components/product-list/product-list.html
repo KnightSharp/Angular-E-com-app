@@ -22,7 +22,13 @@
       <h3>{{ p.name }}</h3>
       <p class="category">{{ p.category }}</p>
       <p>{{ p.price }} € - Stock : {{ p.stock }}</p>
-      <button type="button">Ajouter au panier</button>
+      <button
+        type="button"
+        (click)="addToCart(p)"
+        [disabled]="p.stock === 0"
+      >
+        {{ p.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier' }}
+      </button>
     </div>
   } @empty {
     @if (products().length === 0) {
@@ -31,6 +37,7 @@
       <p>Aucun résultat pour votre recherche.</p>
     }
   }
+
 </div>
 <div class="pagination">
   <button

@@ -1,14 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ProductList } from './components/product-list/product-list';
+import { HeaderComponent } from './components/header-component/header-component';
 
 @Component({
-  imports: [RouterOutlet, ProductList],
+  imports: [HeaderComponent, RouterOutlet],
   selector: 'app-root',
   templateUrl: './app.html',
 })
-
-
 export class App {
   protected readonly title = signal('ecom_app');
 }

@@ -1,1 +1,27 @@
-<p>cart-component works!</p>
+<main class="cart-page">
+  <h1>Mon panier</h1>
+
+  @if (items().length === 0) {
+    <p>Votre panier est vide.</p>
+    <a routerLink="/">Continuer mes achats</a>
+  } @else {
+    <div class="cart-items">
+      @for (item of items(); track item.product.id) {
+        <article class="cart-item">
+          <div>
+            <h2>{{ item.product.name }}</h2>
+            <p>{{ item.product.price }} € × {{ item.quantity }}</p>
+          </div>
+
+          <strong>{{ item.product.price * item.quantity }} €</strong>
+
+          <button type="button" (click)="removeItem(item.product.id)">
+            Retirer
+          </button>
+        </article>
+      }
+    </div>
+
+    <p class="cart-total"><strong>Total : {{ total() }} €</strong></p>
+  }
+</main>

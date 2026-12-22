@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ProductService } from '../../services/product/product';
 import { Product } from '../../models/product';
+import { CartService } from '../../services/cart/cart-service';
 
 @Component({
   imports: [],
@@ -61,4 +62,28 @@ export class ProductList implements OnInit {
       this.currentPage.set(page);
     }
   }
+
+
+  private cartService = inject(CartService);
+
+  addToCart(product: Product) {
+    if (product.stock <= 0) {
+      alert('Produit en rupture de stock !');
+      return;
+    }
+
+    const newStock = product.stock - 1;
+      this.productService.updateStock(product.id, newStock).subscribe(() => {
+    // 1. Le panier
+    this.cartService.addToCart(product);
+
+    // 2. L'écran : on remplace le produit modifié dans la liste
+    this.products.update(list =>
+      list.map(p => p.id === product.id ? { ...p, stock: newStock } : p)
+    );
+  });
+
+}
+
+
 }
