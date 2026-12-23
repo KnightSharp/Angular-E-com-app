@@ -10,18 +10,36 @@
         <article class="cart-item">
           <div>
             <h2>{{ item.product.name }}</h2>
-            <p>{{ item.product.price }} € × {{ item.quantity }}</p>
+            <p>{{ item.product.price | number: '1.2-2' }} € × {{ item.quantity }}</p>
           </div>
 
-          <strong>{{ item.product.price * item.quantity }} €</strong>
+          <strong>{{ item.product.price * item.quantity | number: '1.2-2' }} €</strong>
 
-          <button type="button" (click)="removeItem(item.product.id)">
-            Retirer
-          </button>
+          <div class="quantity-controls" aria-label="Modifier la quantité">
+            <button
+              type="button"
+              (click)="removeItem(item.product.id)"
+              [disabled]="isUpdating(item.product.id)"
+              [attr.aria-label]="'Retirer un ' + item.product.name"
+            >
+              −
+            </button>
+            <span>{{ item.quantity }}</span>
+            <button
+              type="button"
+              (click)="addItem(item.product.id)"
+              [disabled]="isUpdating(item.product.id) || item.product.stock === 0"
+              [attr.aria-label]="'Ajouter un ' + item.product.name"
+            >
+              +
+            </button>
+          </div>
         </article>
       }
     </div>
 
-    <p class="cart-total"><strong>Total : {{ total() }} €</strong></p>
+    <p class="cart-total">
+      <strong>Total : {{ total() | number: '1.2-2' }} €</strong>
+    </p>
   }
 </main>

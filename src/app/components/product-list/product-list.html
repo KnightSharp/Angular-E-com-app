@@ -21,7 +21,7 @@
     <div class="card">
       <h3>{{ p.name }}</h3>
       <p class="category">{{ p.category }}</p>
-      <p>{{ p.price }} € - Stock : {{ p.stock }}</p>
+      <p>{{ p.price | number: '1.2-2' }} € - Stock : {{ p.stock }}</p>
       <button
         type="button"
         (click)="addToCart(p)"

@@ -1,10 +1,11 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { ProductService } from '../../services/product/product';
 import { Product } from '../../models/product';
 import { CartService } from '../../services/cart/cart-service';
 
 @Component({
-  imports: [],
+  imports: [DecimalPipe],
   selector: 'app-product-list',
   styleUrl: './product-list.scss',
   templateUrl: './product-list.html',
@@ -73,17 +74,19 @@ export class ProductList implements OnInit {
     }
 
     const newStock = product.stock - 1;
-      this.productService.updateStock(product.id, newStock).subscribe(() => {
-    // 1. Le panier
-    this.cartService.addToCart(product);
-
-    // 2. L'écran : on remplace le produit modifié dans la liste
-    this.products.update(list =>
-      list.map(p => p.id === product.id ? { ...p, stock: newStock } : p)
-    );
-  });
-
-}
+    this.productService.updateStock(product.id, newStock).subscribe({
+      next: updatedProduct => {
+        this.cartService.addToCart(updatedProduct);
+        this.products.update(list =>
+          list.map(p => p.id === product.id ? updatedProduct : p)
+        );
+      },
+      error: (error: unknown) => {
+        console.error('Impossible de mettre à jour le stock du produit.', error);
+        alert('Impossible d’ajouter cet article. Réessayez.');
+      },
+    });
+  }
 
 
 }
