@@ -1,6 +1,10 @@
 <main class="cart-page">
   <h1>Mon panier</h1>
 
+  @if (purchaseMessage()) {
+    <p class="purchase-message" role="status">{{ purchaseMessage() }}</p>
+  }
+
   @if (items().length === 0) {
     <p>Votre panier est vide.</p>
     <a routerLink="/">Continuer mes achats</a>
@@ -34,6 +38,7 @@
               +
             </button>
           </div>
+
         </article>
       }
     </div>
@@ -41,5 +46,13 @@
     <p class="cart-total">
       <strong>Total : {{ total() | number: '1.2-2' }} €</strong>
     </p>
+    <button
+      class="buy-button checkout-button"
+      type="button"
+      (click)="buyCart()"
+      [disabled]="isCartUpdating()"
+    >
+      Acheter
+    </button>
   }
 </main>

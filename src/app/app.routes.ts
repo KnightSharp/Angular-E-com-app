@@ -3,6 +3,7 @@ import { ProductList } from './components/product-list/product-list';
 import { CartComponent } from './components/cart-component/cart-component';
 import { LoginComponent } from './components/login-component/login-component';
 import { OrderHistoryComponent } from './components/order-history-component/order-history-component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
     {
@@ -11,7 +12,8 @@ export const routes: Routes = [
     },
     {
         path:'cart',
-        component: CartComponent
+        component: CartComponent,
+        canActivate: [authGuard]
     },
     {
         path: 'login',
@@ -20,7 +22,8 @@ export const routes: Routes = [
     ,
     {
         path: 'order-history',
-        component: OrderHistoryComponent
+        component: OrderHistoryComponent,
+        canActivate: [authGuard]
     }
     ,
     {

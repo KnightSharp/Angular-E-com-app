@@ -1,1 +1,28 @@
-<p>order-history-component works!</p>
+<main class="order-history">
+  <h1>Mes commandes</h1>
+
+  @if (isLoading()) {
+    <p>Chargement de vos commandes...</p>
+  } @else if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  } @else if (orders().length === 0) {
+    <p>Vous n’avez pas encore passé de commande.</p>
+  } @else {
+    <div class="orders">
+      @for (order of orders(); track order.id ?? order.createdAt) {
+        <article class="order-card">
+          <h2>Commande du {{ order.createdAt | date: 'dd/MM/yyyy à HH:mm' }}</h2>
+          @for (item of order.items; track item.productId) {
+            <p>
+              {{ item.name }} — {{ item.quantity }} ×
+              {{ item.unitPrice | number: '1.2-2' }} €
+            </p>
+          }
+          <p class="order-total">
+            Total : <strong>{{ order.total | number: '1.2-2' }} €</strong>
+          </p>
+        </article>
+      }
+    </div>
+  }
+</main>

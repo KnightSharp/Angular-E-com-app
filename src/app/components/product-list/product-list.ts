@@ -3,6 +3,8 @@ import { DecimalPipe } from '@angular/common';
 import { ProductService } from '../../services/product/product';
 import { Product } from '../../models/product';
 import { CartService } from '../../services/cart/cart-service';
+import { AuthService } from '../../services/auth/auth-service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [DecimalPipe],
@@ -12,6 +14,8 @@ import { CartService } from '../../services/cart/cart-service';
 })
 export class ProductList implements OnInit {
   private productService = inject(ProductService);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   products = signal<Product[]>([]);
   searchTerm = signal('');
@@ -68,6 +72,13 @@ export class ProductList implements OnInit {
   private cartService = inject(CartService);
 
   addToCart(product: Product) {
+    if (!this.authService.isAuthenticated()) {
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: this.router.url },
+      });
+      return;
+    }
+
     if (product.stock <= 0) {
       alert('Produit en rupture de stock !');
       return;

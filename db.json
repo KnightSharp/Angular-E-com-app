@@ -5,14 +5,14 @@
       "name": "Clavier mécanique",
       "category": "informatique",
       "price": 59.9,
-      "stock": 49
+      "stock": 43
     },
     {
       "id": "2",
       "name": "Souris sans fil",
       "category": "informatique",
       "price": 24.5,
-      "stock": 14
+      "stock": 6
     },
     {
       "id": "3",
@@ -127,7 +127,77 @@
       "stock": 50
     }
   ],
-  "users": [],
-  "orders": [],
+  "users": [
+    {
+      "id": "1",
+      "name": "Utilisateur test",
+      "email": "test@example.com",
+      "password": "test123"
+    }
+  ],
+  "orders": [
+    {
+      "userId": "1",
+      "createdAt": "2026-12-23T14:30:58.904Z",
+      "items": [
+        {
+          "productId": "2",
+          "name": "Souris sans fil",
+          "unitPrice": 24.5,
+          "quantity": 1
+        }
+      ],
+      "total": 24.5,
+      "id": "HvB8eHmZb4o"
+    },
+    {
+      "userId": "1",
+      "createdAt": "2026-12-23T14:31:02.054Z",
+      "items": [
+        {
+          "productId": "1",
+          "name": "Clavier mécanique",
+          "unitPrice": 59.9,
+          "quantity": 2
+        }
+      ],
+      "total": 119.8,
+      "id": "g95sCcntDG0"
+    },
+    {
+      "userId": "1",
+      "createdAt": "2026-12-23T14:31:49.872Z",
+      "items": [
+        {
+          "productId": "1",
+          "name": "Clavier mécanique",
+          "unitPrice": 59.9,
+          "quantity": 2
+        }
+      ],
+      "total": 119.8,
+      "id": "THYuaQpoy6Y"
+    },
+    {
+      "userId": "1",
+      "createdAt": "2026-12-23T14:37:41.017Z",
+      "items": [
+        {
+          "productId": "1",
+          "name": "Clavier mécanique",
+          "unitPrice": 59.9,
+          "quantity": 1
+        },
+        {
+          "productId": "2",
+          "name": "Souris sans fil",
+          "unitPrice": 24.5,
+          "quantity": 3
+        }
+      ],
+      "total": 133.4,
+      "id": "Cafghmc8csw"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
